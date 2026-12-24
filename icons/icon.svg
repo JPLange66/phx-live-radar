@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PHX Radar">
+  <defs>
+    <radialGradient id="scope" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#12304a"/>
+      <stop offset="70%" stop-color="#071525"/>
+      <stop offset="100%" stop-color="#040b14"/>
+    </radialGradient>
+    <linearGradient id="bezel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a4e55"/>
+      <stop offset="45%" stop-color="#2a2d32"/>
+      <stop offset="100%" stop-color="#141618"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5ef0e0" stop-opacity="0.0"/>
+      <stop offset="100%" stop-color="#5ef0e0" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#040b14"/>
+  <circle cx="256" cy="256" r="214" fill="url(#bezel)"/>
+  <circle cx="256" cy="256" r="186" fill="url(#scope)" stroke="#1d3b55" stroke-width="3"/>
+  <circle cx="256" cy="256" r="138" fill="none" stroke="#7ec8e8" stroke-opacity="0.28" stroke-width="2"/>
+  <circle cx="256" cy="256" r="90" fill="none" stroke="#7ec8e8" stroke-opacity="0.28" stroke-width="2"/>
+  <circle cx="256" cy="256" r="42" fill="none" stroke="#7ec8e8" stroke-opacity="0.28" stroke-width="2"/>
+  <path d="M256 256 L256 78 A178 178 0 0 1 392 168 Z" fill="url(#sweep)"/>
+  <circle cx="256" cy="256" r="5" fill="#d7f7ff"/>
+  <g fill="#7ee7ff">
+    <path d="M318 214 l18 4 -18 4 3 12 -8-3 -8 3z" transform="rotate(38 318 222)"/>
+  </g>
+  <g fill="#f0c14d">
+    <path d="M196 292 l20 4 -20 4 3 13 -9-3 -9 3z" transform="rotate(-24 196 300)"/>
+  </g>
+</svg>

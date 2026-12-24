@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1"
+    />
+    <meta name="theme-color" content="#040b14" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PHX Radar" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Live ADS-B circular radar for Phoenix Sky Harbor and Tempe." />
+    <title>PHX Radar</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./css/radar.css" />
+  </head>
+  <body>
+    <div class="room" id="room">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <strong>PHX Radar</strong>
+            <span>Live ADS-B · Sky Harbor</span>
+          </div>
+        </div>
+        <button class="ghost-btn" id="fullscreenBtn" type="button" aria-pressed="false">
+          Dark room
+        </button>
+      </header>
+
+      <main class="stage">
+        <div class="device" id="device">
+          <div class="bezel">
+            <div class="scope" id="scope">
+              <canvas id="mapCanvas" aria-hidden="true"></canvas>
+              <canvas id="radarCanvas"></canvas>
+
+              <div class="hud hud-top">
+                <div class="hud-left">
+                  <span class="pill live" id="livePill">Live</span>
+                  <span class="count" id="countPill" title="Aircraft in range">✈ 0</span>
+                </div>
+                <time class="pill clock" id="clockPill">--:--</time>
+                <button class="pill map-toggle" id="mapBtn" type="button" aria-pressed="true">
+                  Map
+                </button>
+              </div>
+
+              <div class="cardinal n">N</div>
+              <div class="cardinal e">E</div>
+              <div class="cardinal s">S</div>
+              <div class="cardinal w">W</div>
+
+              <div class="callout" id="callout" hidden>
+                <div class="callout-title" id="calloutTitle">—</div>
+                <div class="callout-type" id="calloutType">—</div>
+                <div class="callout-row" id="calloutAltHdg">—</div>
+                <div class="callout-row" id="calloutSpdDist">—</div>
+                <div class="callout-route" id="calloutRoute" hidden></div>
+              </div>
+
+              <div class="hud hud-bottom">
+                <button class="pill range" id="rangeBtn" type="button">20 NM</button>
+                <div class="center-toggle" role="group" aria-label="Radar center">
+                  <button class="pill tiny active" id="centerPhx" type="button" data-center="phx">
+                    PHX
+                  </button>
+                  <button class="pill tiny" id="centerTempe" type="button" data-center="tempe">
+                    Tempe
+                  </button>
+                </div>
+              </div>
+
+              <div class="attrib" id="attrib">
+                © OpenStreetMap contributors · ADS-B adsb.lol
+              </div>
+            </div>
+          </div>
+          <div class="stand" aria-hidden="true">
+            <span class="foot left"></span>
+            <span class="foot right"></span>
+          </div>
+        </div>
+      </main>
+
+      <p class="hint" id="hint">Tap a flight for details · range and center sit on the scope</p>
+    </div>
+
+    <script src="./js/types.js"></script>
+    <script src="./js/radar.js"></script>
+  </body>
+</html>
